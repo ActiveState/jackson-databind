@@ -19,6 +19,9 @@ Project: jackson-databind
  (reported, fix contributed by 6bangs@github)
 #2096: `TreeTraversingParser` does not take base64 variant into account
  (reported by tangiel@github)
+#2326: Block class for CVE-2019-12086
+ (contributed by MaximilianTews@github)
+#2334: Block class for CVE-2019-12384 (logback-core, CVE-2019-12384)
 #2097: Block more classes from polymorphic deserialization (CVE-2018-14718
   - CVE-2018-14721)
 #2109: Canonical string for reference type is built incorrectly
