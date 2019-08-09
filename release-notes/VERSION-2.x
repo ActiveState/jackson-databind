@@ -4,6 +4,13 @@ Project: jackson-databind
 === Releases === 
 ------------------------------------------------------------------------
 
+2.9.8-CS-2095 (backported security patches)
+
+#2410: Block one more gadget type (CVE-2019-14540 / HikariCP)
+  (reported by iSafeBlue@github / blue@ixsec.org)
+#2420: Block one more gadget type (CXF/JAX-RS XSLT)
+  (reported by crazylirui@gmail.com)
+
 2.9.8 (15-Dec-2018)
 
 #1662: `ByteBuffer` serialization is broken if offset is not 0
