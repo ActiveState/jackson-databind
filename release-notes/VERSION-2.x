@@ -4,6 +4,13 @@ Project: jackson-databind
 === Releases === 
 ------------------------------------------------------------------------
 
+2.9.7-CS-2092 (backported security patches)
+
+#2410: Block one more gadget type (CVE-2019-14540 / HikariCP)
+  (reported by iSafeBlue@github / blue@ixsec.org)
+#2420: Block one more gadget type (CXF/JAX-RS XSLT)
+  (reported by crazylirui@gmail.com)
+
 2.9.7 (19-Sep-2018)
 
 #2060: `UnwrappingBeanPropertyWriter` incorrectly assumes the found serializer is
