@@ -4,6 +4,464 @@ Project: jackson-databind
 === Releases === 
 ------------------------------------------------------------------------
 
+2.13.3 (14-May-2022)
+
+#3412: Version 2.13.2 uses `Method.getParameterCount()` which is not supported on
+  Android before API 26
+#3419: Improve performance of `UnresolvedForwardReference` for forward
+ reference resolution
+(contributed by Gary M)
+#3446: `java.lang.StringBuffer` cannot be deserialized
+ (reported by Lolf1010@github)
+#3450: DeserializationProblemHandler is not working with wrapper type
+  when returning null
+ (reported by LJeanneau@github)
+
+2.13.2.2 (28-Mar-2022)
+
+No changes since 2.13.2.1 but fixed Gradle Module Metadata ("module.json")
+
+2.13.2.1 (24-Mar-2022)
+
+#2816: Optimize UntypedObjectDeserializer wrt recursion
+ (contributed by Taylor S, Spence N)
+#3412: Version 2.13.2 uses `Method.getParameterCount()` which is not
+  supported on Android before API 26
+ (reported by Matthew F)
+
+2.13.2 (06-Mar-2022)
+
+#3293: Use Method.getParameterCount() where possible
+ (suggested by Christoph D)
+#3344: `Set.of()` (Java 9) cannot be deserialized with polymorphic handling
+ (reported by Sam K)
+#3368: `SnakeCaseStrategy` causes unexpected `MismatchedInputException` during
+  deserialization
+ (reported by sszuev@github)
+#3369: Deserialization ignores other Object fields when Object or Array
+  value used for enum
+ (reported by Krishna G)
+#3380: `module-info.java` is in `META-INF/versions/11` instead of `META-INF/versions/9`
+
+2.13.1 (19-Dec-2021)
+
+#3006: Argument type mismatch for `enum` with `@JsonCreator` that takes String,
+  gets JSON Number
+ (reported by GrozaAnton@github)
+#3299: Do not automatically trim trailing whitespace from `java.util.regex.Pattern` values
+ (reported by Joel B)
+#3305: ObjectMapper serializes `CharSequence` subtypes as POJO instead of
+  as String (JDK 15+)
+ (reported by stevenupton@github; fix suggested by Sergey C)
+#3308: `ObjectMapper.valueToTree()` fails when
+ `DeserializationFeature.FAIL_ON_TRAILING_TOKENS` is enabled
+ (fix contributed by raphaelNguyen@github)
+#3328: Possible DoS if using JDK serialization to serialize JsonNode
+
+2.13.0 (30-Sep-2021)
+
+#1850: `@JsonValue` with integer for enum does not deserialize correctly
+ (reported by tgolden-andplus@github)
+ (fix contributed by limengning@github)
+#1988: MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUM does not work for Enum keys of Map
+ (reported by Myp3ik@github)
+#2509: `AnnotatedMethod.getValue()/setValue()` doesn't have useful exception message
+ (reported by henryptung@github)
+ (fix contributed by Stephan S)
+#2828: Add `DatabindException` as intermediate subtype of `JsonMappingException`
+#2900: Jackson does not support deserializing new Java 9 unmodifiable collections
+ (reported by Daniel H)
+#2989: Allocate TokenBuffer instance via context objects (to allow format-specific
+  buffer types)
+#3001: Add mechanism for setting default `ContextAttributes` for `ObjectMapper`
+#3002: Add `DeserializationContext.readTreeAsValue()` methods for more convenient
+  conversions for deserializers to use
+#3011: Clean up support of typed "unmodifiable", "singleton" Maps/Sets/Collections
+#3033: Extend internal bitfield of `MapperFeature` to be `long`
+#3035: Add `removeMixIn()` method in `MapperBuilder`
+#3036: Backport `MapperBuilder` lambda-taking methods: `withConfigOverride()`,
+  `withCoercionConfig()`, `withCoercionConfigDefaults()`
+#3080: configOverrides(boolean.class) silently ignored, whereas .configOverride(Boolean.class)
+  works for both primitives and boxed boolean values
+ (reported by Asaf R)
+#3082: Dont track unknown props in buffer if `ignoreAllUnknown` is true
+ (contributed by David H)
+#3091: Should allow deserialization of java.time types via opaque
+   `JsonToken.VALUE_EMBEDDED_OBJECT`
+#3099: Optimize "AnnotatedConstructor.call()" case by passing explicit null
+#3101: Add AnnotationIntrospector.XmlExtensions interface for decoupling javax dependencies
+#3110: Custom SimpleModule not included in list returned by ObjectMapper.getRegisteredModuleIds()
+  after registration
+ (reported by dkindler@github)
+#3117: Use more limiting default visibility settings for JDK types (java.*, javax.*)
+#3122: Deep merge for `JsonNode` using `ObjectReader.readTree()`
+ (reported by Eric S)
+#3125: IllegalArgumentException: Conflicting setter definitions for property
+  with more than 2 setters
+ (reported by mistyzyq@github)
+#3130: Serializing java.lang.Thread fails on JDK 11 and above (should suppress
+  serialization of ClassLoader)
+#3143: String-based `Map` key deserializer is not deterministic when there is no
+  single arg constructor
+ (reported by Halil İbrahim Ş)
+#3154: Add ArrayNode#set(int index, primitive_type value)
+ (contributed by Tarekk Mohamed A)
+#3160: JsonStreamContext "currentValue" wrongly references to @JsonTypeInfo
+  annotated object
+ (reported by Aritz B)
+#3174: DOM `Node` serialization omits the default namespace declaration
+ (contributed by Morten A-G)
+#3177: Support `suppressed` property when deserializing `Throwable`
+ (contributed by Klaas D)
+#3187: `AnnotatedMember.equals()` does not work reliably
+ (contributed by Klaas D)
+#3193: Add `MapperFeature.APPLY_DEFAULT_VALUES`, initially for Scala module
+ (suggested by Nick B)
+#3214: For an absent property Jackson injects `NullNode` instead of `null` to a
+  JsonNode-typed constructor argument of a `@ConstructorProperties`-annotated constructor
+ (reported by robvarga@github)
+#3217: `XMLGregorianCalendar` doesn't work with default typing
+ (reported by Xinzhe Y)
+#3227: Content `null` handling not working for root values
+ (reported by João G)
+ (fix contributed by proost@github)
+#3234: StdDeserializer rejects blank (all-whitespace) strings for ints
+ (reported by Peter B)
+ (fix proposed by qthegreat3@github)
+#3235: `USE_BASE_TYPE_AS_DEFAULT_IMPL` not working with `DefaultTypeResolverBuilder`
+ (reported, fix contributed by silas.u / sialais@github)
+#3238: Add PropertyNamingStrategies.UpperSnakeCaseStrategy (and UPPER_SNAKE_CASE constant)
+ (requested by Kenneth J)
+ (contributed by Tanvesh)
+#3244: StackOverflowError when serializing JsonProcessingException
+ (reported by saneksanek@github)
+#3259: Support for BCP 47 `java.util.Locale` serialization/deserialization
+ (contributed by Abishek R)
+#3271: String property deserializes null as "null" for JsonTypeInfo.As.EXISTING_PROPERTY
+ (reported by jonc2@github)
+#3280: Can not deserialize json to enum value with Object-/Array-valued input,
+  `@JsonCreator`
+ (reported by peteryuanpan@github)
+#3397: Optimize `JsonNodeDeserialization` wrt recursion
+- Fix to avoid problem with `BigDecimalNode`, scale of `Integer.MIN_VALUE` (see
+  [dataformats-binary#264] for details)
+- Extend handling of `FAIL_ON_NULL_FOR_PRIMITIVES` to cover coercion from (Empty) String
+  via `AsNull`
+- Add `mvnw` wrapper
+
+2.12.7 (26-May-2022)
+
+#2816: Optimize UntypedObjectDeserializer wrt recursion [CVE-2020-36518]
+
+2.12.6 (15-Dec-2021)
+
+#3280: Can not deserialize json to enum value with Object-/Array-valued input,
+  `@JsonCreator`
+ (reported by peteryuanpan@github)
+#3305: ObjectMapper serializes `CharSequence` subtypes as POJO instead of
+  as String (JDK 15+)
+ (reported by stevenupton@github; fix suggested by Sergey C)
+#3328: Possible DoS if using JDK serialization to serialize JsonNode
+
+2.12.5 (27-Aug-2021)
+
+#3220: (regression) Factory method generic type resolution does not use
+  Class-bound type parameter
+ (reported by Marcos P)
+
+2.12.4 (06-Jul-2021)
+
+#3139: Deserialization of "empty" subtype with DEDUCTION failed
+ (reported by JoeWoo; fix provided by drekbour@github)
+#3146: Merge findInjectableValues() results in AnnotationIntrospectorPair
+ (contributed by Joe B)
+#3171: READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE doesn't work with empty strings
+ (reported by unintended@github)
+
+2.12.3 (12-Apr-2021)
+
+#3108: `TypeFactory` cannot convert `Collection` sub-type without type parameters
+  to canonical form and back
+ (reported by lbilger@github)
+- Fix for [modules-java8#207]: prevent fail on secondary Java 8 date/time types
+
+2.12.2 (03-Mar-2021)
+
+#754: EXTERNAL_PROPERTY does not work well with `@JsonCreator` and
+   `FAIL_ON_UNKNOWN_PROPERTIES`
+ (reported by Vassil D)
+#3008: String property deserializes null as "null" for
+   `JsonTypeInfo.As.EXTERNAL_PROPERTY`
+#3022: Property ignorals cause `BeanDeserializer `to forget how to read
+  from arrays (not copying `_arrayDelegateDeserializer`)
+ (reported by Gian M)
+#3025: UntypedObjectDeserializer` mixes multiple unwrapped
+  collections (related to #2733)
+ (fix contributed by Migwel@github)
+#3038: Two cases of incorrect error reporting about DeserializationFeature
+ (reported by Jelle V)
+#3045: Bug in polymorphic deserialization with `@JsonCreator`, `@JsonAnySetter`,
+  `JsonTypeInfo.As.EXTERNAL_PROPERTY`
+ (reported by martineaus83@github)
+#3055: Polymorphic subtype deduction ignores `defaultImpl` attribute
+ (contributed by drekbour@github)
+#3056: MismatchedInputException: Cannot deserialize instance of
+  `com.fasterxml.jackson.databind.node.ObjectNode` out of VALUE_NULL token
+ (reported by Stexxen@github)
+#3060: Missing override for `hasAsKey()` in `AnnotationIntrospectorPair`
+#3062: Creator lookup fails with `InvalidDefinitionException` for conflict
+  between single-double/single-Double arg constructor
+#3068: `MapDeserializer` forcing `JsonMappingException` wrapping even if
+  WRAP_EXCEPTIONS set to false
+ (reported by perkss@github)
+
+2.12.1 (08-Jan-2021)
+
+#2962: Auto-detection of constructor-based creator method skipped if there is
+   an annotated factory-based creator method (regression from 2.11)
+ (reported by Halil I-S)
+#2972: `ObjectMapper.treeToValue()` no longer invokes `JsonDeserializer.getNullValue()`
+ (reported by andpal@github)
+#2973: DeserializationProblemHandler is not invoked when trying to deserializing String
+ (reported by zigzago@github)
+#2978: Fix failing `double` JsonCreators in jackson 2.12.0
+ (contributed by Carter K)
+#2979: Conflicting in POJOPropertiesCollector when having namingStrategy
+ (reported, fix suggested by SunYiJun)
+#2990: Breaking API change in `BasicClassIntrospector` (2.12.0)
+ (reported, fix contributed by Faron D)
+#3005: `JsonNode.requiredAt()` does NOT fail on some path expressions
+#3009: Exception thrown when `Collections.synchronizedList()` is serialized
+  with type info, deserialized
+ (reported by pcloves@github)
+
+2.12.0 (29-Nov-2020)
+
+#43: Add option to resolve type from multiple existing properties,
+  `@JsonTypeInfo(use=DEDUCTION)`
+ (contributed by drekbour@github)
+#426: `@JsonIgnoreProperties` does not prevent Exception Conflicting getter/setter
+  definitions for property
+ (reported by gmkll@github)
+#921: Deserialization Not Working Right with Generic Types and Builders
+ (reported by Mike G; fix contributed by Ville K)
+#1296: Add `@JsonIncludeProperties(propertyNames)` (reverse of `@JsonIgnoreProperties`)
+ (contributed Baptiste P)
+#1458: `@JsonAnyGetter` should be allowed on a field
+ (contributed by Dominik K)
+#1498: Allow handling of single-arg constructor as property based by default
+ (requested by Lovro P)
+#1852: Allow case insensitive deserialization of String value into
+  `boolean`/`Boolean` (esp for Excel)
+ (requested by Patrick J)
+#1886: Allow use of `@JsonFormat(with=JsonFormat.Feature.ACCEPT_CASE_INSENSITIVE_PROPERTIES)`
+  on Class
+#1919: Abstract class included as part of known type ids for error message
+  when using JsonSubTypes
+ (reported by Incara@github)
+#2066: Distinguish null from empty string for UUID deserialization
+ (requested by leonshaw@github)
+#2091: `ReferenceType` does not expose valid containedType
+ (reported by Nate B)
+#2113: Add `CoercionConfig[s]` mechanism for configuring allowed coercions
+#2118: `JsonProperty.Access.READ_ONLY` does not work with "getter-as-setter" `Collection`s
+ (reported by Xiang Z)
+#2215: Support `BigInteger` and `BigDecimal` creators in `StdValueInstantiator`
+ (requested by David N, implementation contributed by Tiago M)
+#2283: `JsonProperty.Access.READ_ONLY` fails with collections when a property name is specified
+ (reported by Yona A)
+#2644: `BigDecimal` precision not retained for polymorphic deserialization
+ (reported by rost5000@github)
+#2675: Support use of `Void` valued properties (`MapperFeature.ALLOW_VOID_VALUED_PROPERTIES`)
+#2683: Explicitly fail (de)serialization of `java.time.*` types in absence of
+  registered custom (de)serializers
+#2707: Improve description included in by `DeserializationContext.handleUnexpectedToken()`
+#2709: Support for JDK 14 record types (`java.lang.Record`)
+ (contributed by Youri B)
+#2715: `PropertyNamingStrategy` class initialization depends on its subclass, this can
+  lead to class loading deadlock
+ (reported by fangwentong@github)
+#2719: `FAIL_ON_IGNORED_PROPERTIES` does not throw on `READONLY` properties with
+  an explicit name
+ (reported, fix contributed by David B)
+#2726: Add Gradle Module Metadata for version alignment with Gradle 6
+ (contributed by Jendrik J)
+#2732: Allow `JsonNode` auto-convert into `ArrayNode` if duplicates found (for XML)
+#2733: Allow values of "untyped" auto-convert into `List` if duplicates found (for XML)
+#2751: Add `ValueInstantiator.createContextual(...)
+#2761: Support multiple names in `JsonSubType.Type`
+ (contributed by Swayam R)
+#2775: Disabling `FAIL_ON_INVALID_SUBTYPE` breaks polymorphic deserialization of Enums
+ (reported by holgerknoche@github)
+#2776: Explicitly fail (de)serialization of `org.joda.time.*` types in absence of registered
+  custom (de)serializers
+#2784: Trailing zeros are stripped when deserializing BigDecimal values inside a
+  @JsonUnwrapped property
+ (reported by mjustin@github)
+#2800: Extract getter/setter/field name mangling from `BeanUtil` into
+  pluggable `AccessorNamingStrategy`
+#2804: Throw `InvalidFormatException` instead of `MismatchedInputException`
+   for ACCEPT_FLOAT_AS_INT coercion failures
+ (requested by mjustin@github)
+#2871: Add `@JsonKey` annotation (similar to `@JsonValue`) for customizable
+  serialization of Map keys
+ (requested by CidTori@github; implementation contributed by Kevin B)
+#2873: `MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS` should work for enum as keys
+ (fix contributed by Ilya G)
+#2879: Add support for disabling special handling of "Creator properties" wrt
+  alphabetic property ordering
+ (contributed by Sergiy Y)
+#2885: Add `JsonNode.canConvertToExactIntegral()` to indicate whether floating-point/BigDecimal
+  values could be converted to integers losslessly
+ (requested by Oguzhan U; implementation contributed by Siavash S)
+#2895: Improve static factory method generic type resolution logic
+ (contributed by Carter K)
+#2903: Allow preventing "Enum from integer" coercion using new `CoercionConfig` system
+#2909: `@JsonValue` not considered when evaluating inclusion
+ (reported by chrylis@github)
+#2910: Make some java platform modules optional
+ (contributed by XakepSDK@github)
+#2925: Add support for serializing `java.sql.Blob`
+ (contributed by M Rizky S)
+#2928: `AnnotatedCreatorCollector` should avoid processing synthetic static
+  (factory) methods
+ (contributed by Carter K)
+#2931: Add errorprone static analysis profile to detect bugs at build time
+ (contributed by Carter K)
+#2932: Problem with implicit creator name detection for constructor detection
+- Add `BeanDeserializerBase.isCaseInsensitive()`
+- Some refactoring of `CollectionDeserializer` to solve CSV array handling issues
+- Full "LICENSE" included in jar for easier access by compliancy tools
+
+2.11.4 (12-Dec-2020)
+
+#2894: Fix type resolution for static methods (regression in 2.11.3 due to #2821 fix)
+ (reported by Łukasz W)
+#2944: `@JsonCreator` on constructor not compatible with `@JsonIdentityInfo`,
+  `PropertyGenerator`
+ (reported by Lucian H)
+- Add debug improvements wrt #2807 (`ClassUtil.getClassMethods()`)
+
+2.11.3 (02-Oct-2020)
+
+#2795: Cannot detect creator arguments of mixins for JDK types
+ (reported by Marcos P)
+#2815: Add `JsonFormat.Shape` awareness for UUID serialization (`UUIDSerializer`)
+#2821: Json serialization fails or a specific case that contains generics and
+  static methods with generic parameters (2.11.1 -> 2.11.2 regression)
+ (reported by Lari H)
+#2822: Using JsonValue and JsonFormat on one field does not work as expected
+ (reported by Nils-Christian E)
+#2840: `ObjectMapper.activateDefaultTypingAsProperty()` is not using
+  parameter `PolymorphicTypeValidator`
+ (reported by Daniel W)
+#2846: Problem deserialization "raw generic" fields (like `Map`) in 2.11.2
+- Fix issues with `MapLikeType.isTrueMapType()`,
+  `CollectionLikeType.isTrueCollectionType()`
+
+2.11.2 (02-Aug-2020)
+
+#2783: Parser/Generator features not set when using `ObjectMapper.createParser()`,
+  `createGenerator()`
+#2785: Polymorphic subtypes not registering on copied ObjectMapper (2.11.1)
+ (reported, fix contributed by Joshua S)
+#2789: Failure to read AnnotatedField value in Jackson 2.11
+ (reported by isaki@github)
+#2796: `TypeFactory.constructType()` does not take `TypeBindings` correctly
+ (reported by Daniel H)
+
+2.11.1 (25-Jun-2020)
+
+#2486: Builder Deserialization with JsonCreator Value vs Array
+ (reported by Ville K)
+#2725: JsonCreator on static method in Enum and Enum used as key in map
+  fails randomly
+ (reported by Michael C)
+#2755: `StdSubtypeResolver` is not thread safe (possibly due to copy
+  not being made with `ObjectMapper.copy()`)
+ (reported by tjwilson90@github)
+#2757: "Conflicting setter definitions for property" exception for `Map`
+  subtype during deserialization
+ (reported by Frank S)
+#2758: Fail to deserialize local Records
+ (reported by Johannes K)
+#2759: Rearranging of props when property-based generator is in use leads
+  to incorrect output
+ (reported by Oleg C)
+#2760: Jackson doesn't respect `CAN_OVERRIDE_ACCESS_MODIFIERS=false` for
+  deserializer properties
+ (reported by Johannes K)
+#2767: `DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS` don't support `Map`
+  type field
+ (reported by abomb4@github)
+#2770: JsonParser from MismatchedInputException cannot getText() for
+  floating-point value
+ (reported by João G)
+
+2.11.0 (26-Apr-2020)
+
+#953: i-I case conversion problem in Turkish locale with case-insensitive deserialization
+ (reported by Máté R)
+#962: `@JsonInject` fails on trying to find deserializer even if inject-only
+ (reported by David B)
+#1983: Polymorphic deserialization should handle case-insensitive Type Id property name
+  if `MapperFeature.ACCEPT_CASE_INSENSITIVE_PROPERTIES` is enabled
+ (reported by soundvibe@github, fix contributed by Oleksandr P)
+#2049: TreeTraversingParser and UTF8StreamJsonParser create contexts differently
+ (reported by Antonio P)
+#2352: Support use of `@JsonAlias` for enum values
+ (contributed by Robert D)
+#2365: `declaringClass` of "enum-as-POJO" not removed for `ObjectMapper` with
+  a naming strategy
+ (reported by Tynakuh@github)
+#2480: Fix `JavaType.isEnumType()` to support sub-classes
+#2487: BeanDeserializerBuilder Protected Factory Method for Extension
+ (contributed by Ville K)
+#2503: Support `@JsonSerialize(keyUsing)` and `@JsonDeserialize(keyUsing)` on Key class
+#2511: Add `SerializationFeature.WRITE_SELF_REFERENCES_AS_NULL`
+ (contributed by Joongsoo P)
+#2515: `ObjectMapper.registerSubtypes(NamedType...)` doesn't allow registering
+  same POJO for two different type ids
+ (contributed by Joseph K)
+#2522: `DeserializationContext.handleMissingInstantiator()` throws
+  `MismatchedInputException` for non-static inner classes
+#2525: Incorrect `JsonStreamContext` for `TokenBuffer` and `TreeTraversingParser`
+#2527: Add `AnnotationIntrospector.findRenameByField()` to support Kotlin's
+  "is-getter" naming convention
+#2555: Use `@JsonProperty(index)` for sorting properties on serialization
+#2565: Java 8 `Optional` not working with `@JsonUnwrapped` on unwrappable type
+ (reported by Haowei W)
+#2587: Add `MapperFeature.BLOCK_UNSAFE_POLYMORPHIC_BASE_TYPES` to allow blocking
+  use of unsafe base type for polymorphic deserialization
+#2589: `DOMDeserializer`: setExpandEntityReferences(false) may not prevent
+  external entity expansion in all cases [CVE-2020-25649]
+ (reported by Bartosz B)
+#2592: `ObjectMapper.setSerializationInclusion()` is ignored for `JsonAnyGetter`
+ (reported by Oleksii K)
+#2608: `ValueInstantiationException` when deserializing using a builder and
+  `UNWRAP_SINGLE_VALUE_ARRAYS`
+ (reported by cadrake@github)
+#2627: JsonIgnoreProperties(ignoreUnknown = true) does not work on field and method level
+ (reported by robotmrv@github)
+#2632: Failure to resolve generic type parameters on serialization
+ (reported by Simone D)
+#2635: JsonParser cannot getText() for input stream on MismatchedInputException
+ (reported by João G)
+#2636: ObjectReader readValue lacks Class<T> argument
+ (contributed by Robin R)
+#2643: Change default textual serialization of `java.util.Date`/`Calendar`
+  to include colon in timezone offset
+#2647: Add `ObjectMapper.createParser()` and `createGenerator()` methods
+#2657: Allow serialization of `Properties` with non-String values
+#2663: Add new factory method for creating custom `EnumValues` to pass to `EnumDeserializer
+ (requested by Rafal K)
+#2668: `IllegalArgumentException` thrown for mismatched subclass deserialization
+ (reported by nbruno@github)
+#2693: Add convenience methods for creating `List`, `Map` valued `ObjectReader`s
+  (ObjectMapper.readerForListOf())
+- Add `SerializerProvider.findContentValueSerializer()` methods
+
+>>>>>>> 063183589 (Fix #3582)
 2.10.5.1 (02-Dec-2020)
 
 #2589: `DOMDeserializer`: setExpandEntityReferences(false) may not prevent

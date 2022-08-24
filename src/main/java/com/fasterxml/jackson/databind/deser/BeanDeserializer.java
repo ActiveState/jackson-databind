@@ -7,6 +7,7 @@ import com.fasterxml.jackson.core.*;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.deser.impl.*;
 import com.fasterxml.jackson.databind.deser.impl.ReadableObjectId.Referring;
+import com.fasterxml.jackson.databind.util.ClassUtil;
 import com.fasterxml.jackson.databind.util.NameTransformer;
 import com.fasterxml.jackson.databind.util.TokenBuffer;
 
@@ -558,6 +559,52 @@ public class BeanDeserializer
                     : deserializeFromObject(p2, ctxt);
             p2.close();
             return ob;
+        }
+        return ctxt.handleUnexpectedToken(getValueType(ctxt), p);
+    }
+
+    // CVE-2022-42004: Override to prevent deeply-nested arrays from causing DoS
+    @Override
+    protected Object _deserializeFromArray(JsonParser p, DeserializationContext ctxt) throws IOException
+    {
+        // note: cannot call `_delegateDeserializer()` since order reversed here:
+        JsonDeserializer<Object> delegateDeser = _arrayDelegateDeserializer;
+        // fallback to non-array delegate
+        if ((delegateDeser != null) || ((delegateDeser = _delegateDeserializer) != null)) {
+            Object bean = _valueInstantiator.createUsingArrayDelegate(ctxt,
+                    delegateDeser.deserialize(p, ctxt));
+            if (_injectables != null) {
+                injectValues(ctxt, bean);
+            }
+            return bean;
+        }
+        if (ctxt.isEnabled(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS)) {
+            JsonToken t = p.nextToken();
+            if (t == JsonToken.END_ARRAY
+                    && ctxt.isEnabled(DeserializationFeature.ACCEPT_EMPTY_ARRAY_AS_NULL_OBJECT)) {
+                return null;
+            }
+            // 23-Aug-2022, tatu: To prevent unbounded nested arrays causing StackOverflow
+            //   (CVE-2022-42004), check that the first element is NOT another START_ARRAY
+            if (t == JsonToken.START_ARRAY) {
+                JavaType targetType = getValueType(ctxt);
+                return ctxt.handleUnexpectedToken(targetType, JsonToken.START_ARRAY, p,
+                    "Cannot deserialize value of type %s from deeply-nested JSON Array; only single-level wrapping allowed with `DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS`",
+                    ClassUtil.getTypeDescription(targetType),
+                    "DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS");
+            }
+            final Object value = deserialize(p, ctxt);
+            if (p.nextToken() != JsonToken.END_ARRAY) {
+                handleMissingEndArrayForSingle(p, ctxt);
+            }
+            return value;
+        }
+        if (ctxt.isEnabled(DeserializationFeature.ACCEPT_EMPTY_ARRAY_AS_NULL_OBJECT)) {
+            JsonToken t = p.nextToken();
+            if (t == JsonToken.END_ARRAY) {
+                return null;
+            }
+            return ctxt.handleUnexpectedToken(getValueType(ctxt), JsonToken.START_ARRAY, p, null);
         }
         return ctxt.handleUnexpectedToken(getValueType(ctxt), p);
     }
