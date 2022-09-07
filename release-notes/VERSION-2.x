@@ -461,7 +461,6 @@ No changes since 2.13.2.1 but fixed Gradle Module Metadata ("module.json")
   (ObjectMapper.readerForListOf())
 - Add `SerializerProvider.findContentValueSerializer()` methods
 
->>>>>>> 063183589 (Fix #3582)
 2.10.5.1 (02-Dec-2020)
 
 #2589: `DOMDeserializer`: setExpandEntityReferences(false) may not prevent
