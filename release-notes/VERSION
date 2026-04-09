@@ -1,4 +1,11 @@
 Project: jackson-databind
+Version: 2.2.3-CS-2097 (backported security patches)
+
+Backported from upstream to address:
+- CVE-2019-12384: Block ch.qos.logback.core.db.DriverManagerConnectionSource (commit c9ef4a10d)
+- CVE-2019-14540: Block com.zaxxer.hikari.HikariConfig (commit d4983c740)
+Introduces SubTypeValidator + _validateSubType hook in BeanDeserializerFactory.
+
 Version: 2.2.3 (22-Aug-2013)
 
 #234: Problems with serializing types for deeply nested generic Maps, default typing 

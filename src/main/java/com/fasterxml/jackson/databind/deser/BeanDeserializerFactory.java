@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.deser.std.ThrowableDeserializer;
 import com.fasterxml.jackson.databind.ext.OptionalHandlerFactory;
 import com.fasterxml.jackson.databind.introspect.*;
 import com.fasterxml.jackson.databind.jsontype.TypeDeserializer;
+import com.fasterxml.jackson.databind.jsontype.impl.SubTypeValidator;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 import com.fasterxml.jackson.databind.util.ArrayBuilders;
 import com.fasterxml.jackson.databind.util.ClassUtil;
@@ -164,6 +165,8 @@ public class BeanDeserializerFactory
         if (!isPotentialBeanType(type.getRawClass())) {
             return null;
         }
+        // For security checks (CVE-2019-12384, CVE-2019-14540 et al.): validate subtype
+        _validateSubType(ctxt, type, beanDesc);
         // Use generic bean introspection to build deserializer
         return buildBeanDeserializer(ctxt, type, beanDesc);
     }
@@ -848,5 +851,20 @@ public class BeanDeserializerFactory
             }
         }
         return status;
+    }
+
+    /**
+     * Security check to reject known-dangerous classes from being deserialized.
+     * Delegates to {@link SubTypeValidator} which maintains the blocklist.
+     *
+     * Backported from 2.8.11 for CVE-2019-12384 and CVE-2019-14540 remediation.
+     *
+     * @since 2.2.3-CS-2097
+     */
+    protected void _validateSubType(DeserializationContext ctxt, JavaType type,
+            BeanDescription beanDesc)
+        throws JsonMappingException
+    {
+        SubTypeValidator.instance().validateSubType(ctxt, type);
     }
 }
