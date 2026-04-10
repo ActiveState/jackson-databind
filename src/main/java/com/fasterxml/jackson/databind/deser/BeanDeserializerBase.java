@@ -1449,6 +1449,14 @@ public abstract class BeanDeserializerBase
             if (t == JsonToken.END_ARRAY && ctxt.isEnabled(DeserializationFeature.ACCEPT_EMPTY_ARRAY_AS_NULL_OBJECT)) {
                 return null;
             }
+            // CVE-2022-42004: prevent deeply-nested arrays from causing DoS via unbounded recursion
+            if (t == JsonToken.START_ARRAY) {
+                JavaType targetType = getValueType(ctxt);
+                return ctxt.handleUnexpectedToken(targetType, JsonToken.START_ARRAY, p,
+                    "Cannot deserialize value of type %s from deeply-nested JSON Array; only single-level wrapping allowed with `DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS`",
+                    ClassUtil.getTypeDescription(targetType),
+                    "DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS");
+            }
             final Object value = deserialize(p, ctxt);
             if (p.nextToken() != JsonToken.END_ARRAY) {
                 handleMissingEndArrayForSingle(p, ctxt);
