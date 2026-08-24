@@ -7,6 +7,12 @@ import java.util.Map;
 
 import com.fasterxml.jackson.core.Version;
 import com.fasterxml.jackson.databind.*;
+// JDK 9+ build compatibility: java.lang.Module (added in JDK 9) now ties in import
+// precedence with the databind.* wildcard import above for the bare name "Module",
+// making it genuinely ambiguous. A single-type import resolves it unambiguously in
+// favor of this package's own Module. Not a CVE fix - purely a build-tooling fix
+// required to compile this 2016-era source under JDK 17.
+import com.fasterxml.jackson.databind.Module;
 import com.fasterxml.jackson.databind.deser.BeanDeserializerModifier;
 import com.fasterxml.jackson.databind.deser.ValueInstantiator;
 import com.fasterxml.jackson.databind.jsontype.NamedType;
