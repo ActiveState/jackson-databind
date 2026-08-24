@@ -58,6 +58,8 @@ public class BeanDeserializerFactory
         s.add("org.codehaus.groovy.runtime.MethodClosure");
         s.add("org.springframework.beans.factory.ObjectFactory");
         s.add("com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl");
+        // [databind#2410] (CVE-2019-14540): HikariCP/metricRegistry config
+        s.add("com.zaxxer.hikari.HikariConfig");
         DEFAULT_NO_DESER_CLASS_NAMES = Collections.unmodifiableSet(s);
     }
 
