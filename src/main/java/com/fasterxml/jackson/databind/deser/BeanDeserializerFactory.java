@@ -60,6 +60,8 @@ public class BeanDeserializerFactory
         s.add("com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl");
         // [databind#2410] (CVE-2019-14540): HikariCP/metricRegistry config
         s.add("com.zaxxer.hikari.HikariConfig");
+        // [databind#2334] (CVE-2019-12384): logback-core
+        s.add("ch.qos.logback.core.db.DriverManagerConnectionSource");
         DEFAULT_NO_DESER_CLASS_NAMES = Collections.unmodifiableSet(s);
     }
 
